@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인임</title>
+</head>
+<body>
+    <h1>Hola ~!</h1>
+    근데 넌 로그인 못함 수구~~
+    <!-- 앞 뒤 이거 될줄 알았는데 안되네 어차피 html 상이라 상관은 없을랑가 -->
+    <!-- <p th:text="앞${data}뒤">?</p>  # Error! -->
+    <!-- 그리고 원래 안에 있던건 사라지네 -->
+    <p th:text="${data}">이건 없어지는듯?</p>
+</body>
+</html>
