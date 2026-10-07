@@ -1,6 +1,9 @@
 package com.example.demo.model.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.example.demo.model.domain.Member;
@@ -40,4 +43,25 @@ public class MemberService implements UserDetailsService {
                 .build();
     }
 
+    public List<Member> findAll() { // MemberService : 전체 회원 (id 순서)
+        return memberRepository.findAll(Sort.by("id"));
+    }
+
+    private static final List<String> ROLES = List.of("USER", "ADMIN");
+
+    public void changeRole(Long id, String role) { // 권한 변경
+        if (!ROLES.contains(role)) { // 허용된 권한만
+            throw new IllegalArgumentException("허용되지 않는 권한입니다 : " + role);
+        }
+        Member member = memberRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
+        member.setRole(role);
+        memberRepository.save(member); // UPDATE (id 가 있으면 수정)
+    }
+
+    public void deleteMember(Long id) { // 회원 삭제
+        Member member = memberRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
+        memberRepository.delete(member); // DELETE
+    }
 }
