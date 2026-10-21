@@ -1,11 +1,15 @@
 package com.example.demo.model.service;
 
+import java.security.Principal;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
 import com.example.demo.model.repository.MemberRepository;
@@ -19,7 +23,15 @@ public class MemberService implements UserDetailsService {
     @Autowired // SecurityConfig 에 등록한 BCryptPasswordEncoder 주입
     private PasswordEncoder passwordEncoder;
 
+    private boolean isBlank(String value) {
+        return value == null || value.isBlank();
+    } // 클래스 아래쪽
+
     public Member signup(MemberForm form) { // 회원가입
+
+        if (isBlank(form.getUsername()) || isBlank(form.getPassword()) || isBlank(form.getName())) {
+            throw new IllegalArgumentException("아이디, 비밀번호, 이름은 필수입니다.");
+        }
         if (memberRepository.existsByUsername(form.getUsername())) {
             throw new IllegalArgumentException("이미 사용 중인 아이디입니다.");
         }
@@ -49,14 +61,15 @@ public class MemberService implements UserDetailsService {
 
     private static final List<String> ROLES = List.of("USER", "ADMIN");
 
-    public void changeRole(Long id, String role) { // 권한 변경
-        if (!ROLES.contains(role)) { // 허용된 권한만
-            throw new IllegalArgumentException("허용되지 않는 권한입니다 : " + role);
+    public Member changeRole(Long id, String newRole) { // ① void → Member
+        if (!ROLES.contains(newRole)) { // 허용된 권한만
+            throw new IllegalArgumentException("허용되지 않는 권한입니다 : " + newRole);
         }
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
-        member.setRole(role);
+        member.setRole(newRole);
         memberRepository.save(member); // UPDATE (id 가 있으면 수정)
+        return memberRepository.save(member);
     }
 
     public void deleteMember(Long id) { // 회원 삭제
@@ -64,4 +77,16 @@ public class MemberService implements UserDetailsService {
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
         memberRepository.delete(member); // DELETE
     }
+
+    // MemberService : 로그인한 아이디로 회원 조회
+    public Member findByUsername(String username) {
+        return memberRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "회원이 존재하지 않습니다 : " + username));
+    }
+
+    public Optional<Member> findById(Long id) {
+        return memberRepository.findById(id);
+    }
+
 }
