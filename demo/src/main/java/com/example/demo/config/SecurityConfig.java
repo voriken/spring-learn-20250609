@@ -34,6 +34,7 @@ public class SecurityConfig {
                                                                 "/api/admin/**")
                                                 .hasRole("ADMIN")
                                                 .requestMatchers("/api/hello").permitAll()
+                                                .requestMatchers("/board", "/board/{id:\\d+}").permitAll() // [9주차] 게시판 목록·상세 : 누구나 (/board/write, /board/my 는 로그인 필요)
                                                 .anyRequest().authenticated()) // 나머지 : 로그인 필요
                                 .formLogin(form -> form // 2. 폼 로그인 설정 (인증)
                                                 .loginPage("/login")
