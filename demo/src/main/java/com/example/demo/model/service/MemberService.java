@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
+import com.example.demo.model.repository.CommentRepository;
 import com.example.demo.model.repository.MemberRepository;
+import com.example.demo.model.repository.PostRepository;
 
 import org.springframework.security.core.userdetails.*; // User, UserDetails 등
 
@@ -22,6 +24,10 @@ public class MemberService implements UserDetailsService {
     private MemberRepository memberRepository;
     @Autowired // SecurityConfig 에 등록한 BCryptPasswordEncoder 주입
     private PasswordEncoder passwordEncoder;
+    @Autowired // [10주차] 단계 6 : 글·댓글이 있는 회원인지 확인용
+    private PostRepository postRepository;
+    @Autowired
+    private CommentRepository commentRepository;
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
@@ -75,6 +81,9 @@ public class MemberService implements UserDetailsService {
     public void deleteMember(Long id) { // 회원 삭제
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
+        if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
+            throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
+        }
         memberRepository.delete(member); // DELETE
     }
 
