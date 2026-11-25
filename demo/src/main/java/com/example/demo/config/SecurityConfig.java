@@ -28,7 +28,7 @@ public class SecurityConfig {
                                                 .requestMatchers("/", "/hello", "/detailed_web.html",
                                                                 "/login", "/signup", "/error")
                                                 .permitAll()
-                                                .requestMatchers("/css/**", "/js/**", "/images/**", "/fonts/**")
+                                                .requestMatchers("/css/**", "/js/**", "/images/**", "/fonts/**", "/uploads/**", "/ws")
                                                 .permitAll()
                                                 .requestMatchers("/admin/**",
                                                                 "/api/admin/**")

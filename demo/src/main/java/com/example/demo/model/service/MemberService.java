@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
 import com.example.demo.model.repository.CommentRepository;
+import com.example.demo.model.repository.EnrollmentRepository;
 import com.example.demo.model.repository.MemberRepository;
 import com.example.demo.model.repository.PostRepository;
 
@@ -28,6 +29,8 @@ public class MemberService implements UserDetailsService {
     private PostRepository postRepository;
     @Autowired
     private CommentRepository commentRepository;
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
@@ -83,6 +86,9 @@ public class MemberService implements UserDetailsService {
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
         if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
             throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
+        }
+        if (enrollmentRepository.existsByMember(member)) {
+            throw new IllegalArgumentException("신청 내역이 있는 회원은 신청을 취소한 후 삭제할 수 있습니다.");
         }
         memberRepository.delete(member); // DELETE
     }

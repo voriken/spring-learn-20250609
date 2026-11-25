@@ -41,6 +41,11 @@
                             <textarea class="form-control" id="content" name="content" rows="12"
                                       placeholder="내용을 입력하세요" th:text="${postForm?.content}"></textarea>
                         </div>
+                        <div th:if="${postId == null}" class="mb-4">
+                            <label for="capacity" class="form-label">모집 정원 (선택)</label>
+                            <input type="number" id="capacity" name="capacity" min="1" class="form-control"
+                                   th:value="${postForm?.capacity}" placeholder="일반 글은 비워 두세요">
+                        </div>
                         <div class="d-flex justify-content-end gap-2">
                             <a th:href="${postId == null} ? @{/board} : @{/board/{id}(id=${postId})}" class="btn btn-outline-secondary btn-sm-custom">취소</a>
                             <button type="submit" class="btn btn-primary btn-sm-custom">

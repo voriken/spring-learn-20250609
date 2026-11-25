@@ -34,6 +34,25 @@ public class Post {
     @Column(nullable = false) // 조회수 (연습문제 ①)
     private int viewCount = 0;
 
+    private Integer capacity; // null이면 일반 게시글
+
+    @Column(nullable = false, columnDefinition = "integer default 0")
+    private int appliedCount;
+
+    private String posterFile;
+
+    public boolean isRecruit() {
+        return capacity != null && capacity > 0;
+    }
+
+    public int getRemaining() {
+        return isRecruit() ? capacity - appliedCount : 0;
+    }
+
+    public boolean isFull() {
+        return isRecruit() && getRemaining() <= 0;
+    }
+
     // [10주차] 단계 5 : 글 1개 → 댓글 여러 개 (1 : N). 글을 지우면 댓글도 함께 지운다
     @OneToMany(mappedBy = "post", cascade = CascadeType.REMOVE) // 외래 키는 Comment.post 가 관리
     @ToString.Exclude @EqualsAndHashCode.Exclude // 글 → 댓글 → 글 … 무한 반복 방지

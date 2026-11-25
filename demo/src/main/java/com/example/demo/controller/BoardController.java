@@ -87,7 +87,11 @@ public class BoardController {
 
     @PostMapping("/{id}/delete") // 삭제 처리 : POST /board/3/delete
     public String delete(@PathVariable Long id) {
-        postService.delete(id);
+        try {
+            postService.delete(id);
+        } catch (IllegalStateException e) {
+            return "redirect:/board/" + id + "?deleteError";
+        }
         return "redirect:/board?deleted"; // 목록 + "삭제되었습니다"
     }
 }
