@@ -1,0 +1,33 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007fffe4b9b2b3, pid=35224, tid=30900
+#
+# JRE version: Java(TM) SE Runtime Environment (25.0.1+8) (build 25.0.1+8-LTS-27)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.0.1+8-LTS-27, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, parallel gc, windows-amd64)
+# Problematic frame:
+# V  [jvm.dll+0x47b2b3]
+#
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0 --add-modules=ALL-SYSTEM --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Djava.import.generatesMetadataFilesAtProjectRoot=false -Dm2e.project.cache.size=50 -DDetectVMInstallationsJob.disabled=true -Dfile.encoding=utf8 -XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms100m -Xlog:disable -javaagent:c:\Users\SAMSUNG\.vscode\extensions\redhat.java-1.58.0-win32-x64\lombok\lombok-1.18.39-4050.jar -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=c:\Users\SAMSUNG\AppData\Roaming\Code\User\workspaceStorage\e39fc7c3553f6e8f557ce78b288f3b44\redhat.java -Daether.dependencyCollector.impl=bf c:\Users\SAMSUNG\.vscode\extensions\redhat.java-1.58.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar -configuration c:\Users\SAMSUNG\AppData\Roaming\Code\User\globalStorage\redhat.java\1.58.0\config_win -data c:\Users\SAMSUNG\AppData\Roaming\Code\User\workspaceStorage\e39fc7c3553f6e8f557ce78b288f3b44\redhat.java\jdt_ws --pipe=\\.\pipe\lsp-dd1fadae9facf358fa3f32f0e02254ef-sock
+
+Host: 13th Gen Intel(R) Core(TM) i5-1340P, 16 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Wed Dec  2 12:30:06 2026 elapsed time: 2.107299 seconds (0d 0h 0m 2s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000016fb7a38840):  JavaThread "Framework Event Dispatcher: Equinox Container: f4866899-2a9e-42d1-96d9-4549f2535b49" daemon [_thread_in_vm, id=30900, stack(0x0000006aafd00000,0x0000006aafe00000) (1024K)]
+
+Stack: [0x0000006aafd00000,0x0000006aafe00000],  sp=0x0000006aafdfb9c0,  free space=1006k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x47b2b3]  (no source info available)
+V  [jvm.dll+0x7a6a72]  (no source info available)
+V  [jvm.dll+0x47b06e]  (no source info available)
+V  [jvm.dll+0x4fa09e]  (no source info available)

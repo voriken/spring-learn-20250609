@@ -1,7 +1,10 @@
 package com.example.demo.model.service;
 
 import java.util.Collection;
+import java.util.List;
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -29,21 +32,31 @@ public class EnrollmentService {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public void confirm(Collection<Long> postIds, String username) {
+    public int confirm(Collection<Long> postIds, String username) {
         if (postIds.isEmpty()) throw new IllegalArgumentException("바구니가 비어 있습니다.");
         Member member = members.findByUsername(username);
         // 여러 바구니가 같은 글을 포함해도 항상 같은 순서로 잠근다.
-        for (Long id : postIds.stream().distinct().sorted().toList()) {
+        List<Long> orderedIds = postIds.stream().distinct().sorted().toList();
+        for (Long id : orderedIds) {
             Post post = posts.findLockedById(id)
                     .orElseThrow(() -> new IllegalArgumentException("삭제된 모집글이 있습니다."));
-            checkOpen(post);
             if (enrollments.existsByPostAndMember(post, member)) {
                 throw new IllegalArgumentException("이미 신청한 모집글입니다: " + post.getTitle());
             }
-            enrollments.save(new Enrollment(post, member));
+            checkOpen(post);
+            try {
+                enrollments.save(new Enrollment(post, member));
+            } catch (DataIntegrityViolationException e) {
+                if (e.getCause() instanceof ConstraintViolationException violation
+                        && violation.getKind() == ConstraintViolationException.ConstraintKind.UNIQUE) {
+                    throw new IllegalArgumentException("이미 신청한 모집글입니다: " + post.getTitle(), e);
+                }
+                throw e;
+            }
             post.setAppliedCount(post.getAppliedCount() + 1);
             publishChange(post, member, "에 신청했습니다. (" + post.getAppliedCount() + "/" + post.getCapacity() + ")");
         }
+        return orderedIds.size();
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
